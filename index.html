@@ -22,6 +22,7 @@
   <p class="hint">Works on a Mac that has the Claude desktop app and this chat. You can close this tab afterward.</p>
 </main>
 <script>
+  // No automatic jump: Safari then ignored the button as well (found 2026-12-17).
   // The chat number follows the # sign, which the browser never sends to any server.
   // Only the exact shape of a chat number is accepted, so this page cannot be used to open anything else.
   function show() {
@@ -29,10 +30,9 @@
     var ok = /^local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
     var go = document.getElementById('go');
     go.hidden = !ok;
-    document.getElementById('msg').textContent = ok ? 'Opening the chat. If nothing happens, use the button.' : 'This link is missing its chat number.';
+    document.getElementById('msg').textContent = ok ? 'Press the button to open the chat.' : 'This link is missing its chat number.';
     if (!ok) return;
     go.href = 'claude://claude.ai/epitaxy/' + id;
-    location.href = go.href;
   }
   window.addEventListener('hashchange', show);
   show();
