@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open a Claude chat</title>
+<style>
+  /* Colors and radii from the brand rules: page, surface, line, ink, moss. */
+  body { margin:0; background:#F6F2E8; color:#4A4630; font:16px/1.4 Lato,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:420px; margin:15vh auto 0; background:#FFFFFF; border:1px solid #E4DDCB; border-radius:14px; padding:18px 22px; }
+  h1 { font-size:20px; color:#5C6E4E; margin:0 0 8px; }
+  a.button { display:inline-block; margin-top:10px; padding:10px 18px; border-radius:8px; background:#5C6E4E; color:#FFFFFF; text-decoration:none; }
+  .hint { color:#7A7458; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Open a Claude chat</h1>
+  <p id="msg">This link is missing its chat number.</p>
+  <a class="button" id="go" hidden>Open the chat</a>
+  <p class="hint">Works on a Mac that has the Claude desktop app and this chat. You can close this tab afterward.</p>
+</main>
+<script>
+  // The chat number follows the # sign, which the browser never sends to any server.
+  // Only the exact shape of a chat number is accepted, so this page cannot be used to open anything else.
+  function show() {
+    var id = location.hash.slice(1);
+    var ok = /^local_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+    var go = document.getElementById('go');
+    go.hidden = !ok;
+    document.getElementById('msg').textContent = ok ? 'Opening the chat. If nothing happens, use the button.' : 'This link is missing its chat number.';
+    if (!ok) return;
+    go.href = 'claude://claude.ai/epitaxy/' + id;
+    location.href = go.href;
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
